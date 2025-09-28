@@ -1,0 +1,4 @@
+int64 robotId
+int64 awardLimit
+---
+final_project/RobotMsg NavigationSetting

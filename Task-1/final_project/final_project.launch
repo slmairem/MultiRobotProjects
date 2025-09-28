@@ -1,0 +1,32 @@
+<launch>
+
+    <rosparam file="$(find final_project)/config/robot_params.yaml" command="load" />
+
+    <node pkg="stage_ros" type="stageros" name="stageros" args="$(find final_project)/world/final_project.world" output="screen">
+        <param name="base_watchdog_timeout" value="0.2"/>
+    </node>
+
+    <node pkg="final_project" type="determine_settings.py" name="determine_settings" output="screen"/>
+
+    <!-- Robot 1 (robot_0 in Stage) -->
+    <group ns="robot_0">
+        <node pkg="final_project" type="motion_planner.py" name="robot_1_motion_planner" output="screen">
+            <param name="robot_id" value="1" />
+            <param name="robot_name" value="robot_0" />
+            <param name="second_robot_name" value="robot_1" />
+            <param name="award_limit" value="4" />
+        </node>
+    </group>
+
+    <!-- Robot 2 (robot_1 in Stage) -->
+    <group ns="robot_1">
+        <node pkg="final_project" type="motion_planner.py" name="robot_2_motion_planner" output="screen">
+            <param name="robot_id" value="2" />
+            <param name="robot_name" value="robot_1" />
+            <param name="second_robot_name" value="robot_0" />
+            <param name="award_limit" value="3" />
+        </node>
+    </group>
+
+</launch>
+
